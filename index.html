@@ -62,19 +62,6 @@ button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     if (/iPad|iPhone|iPod/.test(ua) || (/Android/.test(ua) && /Mobile/.test(ua))) return "phone";
     return "desktop";
   }
-  function geo() {
-    // where did this load come from? country code, plus region on phone
-    try {
-      setTimeout(function () {
-        fetch("https://ipwho.is/", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
-          if (!d || !d.success) return;
-          var cc = (d.country_code || "xx").toUpperCase();
-          var s = dev() === "phone" && d.region_code ? d.region_code : "";
-          ping(NS_OPENED, "geo-" + cc + "-" + (s || "us") + "-" + dev());
-        }).catch(function () {});
-      }, 900);
-    } catch (e) {}
-  }
   function b64buf(s) {
     var bin = atob(s), u = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
@@ -123,7 +110,6 @@ button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 
   // page opened (locked view)
   try { setTimeout(function () { ping(NS_OPENED, "opened"); ping(NS_OPENED, dev()); }, 600); } catch (e) {}
-  geo();
 })();
 </script>
 </body>
